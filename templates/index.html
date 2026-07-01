@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL Run-Chase Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="grid-overlay"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <span class="eyebrow">Ball-by-ball · Random Forest model</span>
+    <h1>Run-Chase Predictor</h1>
+    <p class="subhead">Set the match situation. Watch the floodlight bar call the chase.</p>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- CONTROL PANEL -->
+  <section class="panel controls" aria-label="Match situation inputs">
+    <div class="panel-label">Match Situation</div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="battingTeam">Batting (chasing)</label>
+        <select id="battingTeam"></select>
+      </div>
+      <div class="field">
+        <label for="bowlingTeam">Bowling (defending)</label>
+        <select id="bowlingTeam"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="city">Venue city</label>
+      <select id="city"></select>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="target">Target score</label>
+        <input type="number" id="target" min="1" value="180" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="currentScore">Current score</label>
+        <input type="number" id="currentScore" min="0" value="95" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="overs">Overs completed</label>
+        <input type="number" id="overs" min="0" max="20" step="0.1" value="10.0" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="wickets">Wickets fallen</label>
+        <input type="range" id="wickets" min="0" max="9" step="1" value="3">
+        <div class="range-value"><span id="wicketsLabel">3</span> / 9</div>
+      </div>
+    </div>
+
+    <button id="predictBtn" class="predict-btn">Get win probability</button>
+    <p id="errorMsg" class="error-msg" role="alert"></p>
+
+    <div class="stat-strip" id="statStrip" hidden>
+      <div><span class="stat-value" id="statRuns">-</span><span class="stat-label">runs needed</span></div>
+      <div><span class="stat-value" id="statBalls">-</span><span class="stat-label">balls left</span></div>
+      <div><span class="stat-value" id="statCRR">-</span><span class="stat-label">CRR</span></div>
+      <div><span class="stat-value" id="statRRR">-</span><span class="stat-label">RRR</span></div>
+    </div>
+  </section>
+
+  <!-- SCOREBOARD / SIGNATURE ELEMENT -->
+  <section class="panel scoreboard" aria-label="Win probability scoreboard">
+    <div class="panel-label">Win Probability</div>
+
+    <div class="board" id="board">
+      <div class="board-idle" id="boardIdle">
+        <span>Enter the match situation and press<br><strong>Get win probability</strong></span>
+      </div>
+
+      <div class="board-result" id="boardResult" hidden>
+        <div class="team-readout left">
+          <span class="team-name" id="battingName">—</span>
+          <span class="team-pct" id="battingPct">0<small>%</small></span>
+        </div>
+
+        <div class="bar-track">
+          <div class="bar-fill left-fill" id="leftFill"></div>
+          <div class="bar-fill right-fill" id="rightFill"></div>
+          <div class="bar-seam" id="barSeam"></div>
+        </div>
+
+        <div class="team-readout right">
+          <span class="team-name" id="bowlingName">—</span>
+          <span class="team-pct" id="bowlingPct">0<small>%</small></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="board-caption" id="boardCaption"></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Trained on IPL ball-by-ball data, seasons 2008–2017 &middot; For entertainment / educational use only.
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
